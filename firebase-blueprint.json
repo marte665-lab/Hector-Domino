@@ -1,0 +1,180 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player profile, domino customization preferences, daily reward streak, story progress, and career stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Player display name." },
+        "country": { "type": "string", "enum": ["RD", "US", "PR", "ES", "CO", "MX", "GLOBAL"] },
+        "skillLevel": { "type": "string", "enum": ["Principiante", "Colmadero", "Maestro", "Leyenda"] },
+        "coins": { "type": "integer", "description": "Colmadón coins earned via wins and daily rewards." },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "capicuas": { "type": "integer" },
+        "zapateras": { "type": "integer" },
+        "eloRating": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "lastClaimEpochDay": { "type": "integer" },
+        "storyStageUnlocked": { "type": "integer" },
+        "textScaleKey": { "type": "string", "enum": ["small", "normal", "large", "xlarge"] },
+        "numberScaleKey": { "type": "string", "enum": ["normal", "large", "xlarge"] },
+        "tileStyleKey": { "type": "string", "enum": ["ivory", "ebony", "flag_blue", "mahogany"] },
+        "tableThemeKey": { "type": "string", "enum": ["colmadon_green", "mahogany_dark", "caribbean_teal", "street_concrete"] },
+        "musicEnabled": { "type": "boolean" },
+        "sfxEnabled": { "type": "boolean" },
+        "musicVolume": { "type": "number" },
+        "capicuaRule": { "type": "boolean" },
+        "zapateraRule": { "type": "boolean" },
+        "mesaGrandeRule": { "type": "boolean" },
+        "targetScore": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client submits FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "country", "skillLevel", "coins", "wins", "losses", "capicuas", "zapateras", "eloRating", "streakDays", "lastClaimEpochDay", "storyStageUnlocked", "textScaleKey", "numberScaleKey", "tileStyleKey", "tableThemeKey", "musicEnabled", "sfxEnabled", "musicVolume", "capicuaRule", "zapateraRule", "mesaGrandeRule", "targetScore", "createdAt", "updatedAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Completed match or apunte scoreboard entry owned by the player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "mode": { "type": "string", "enum": ["apunte", "bots", "historia", "online", "torneo"] },
+        "nosotrosScore": { "type": "integer" },
+        "ellosScore": { "type": "integer" },
+        "won": { "type": "boolean" },
+        "capicuaCount": { "type": "integer" },
+        "zapatera": { "type": "boolean" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "mode", "nosotrosScore", "ellosScore", "won", "capicuaCount", "zapatera", "summary", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public leaderboard ranking entry without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "country": { "type": "string", "enum": ["RD", "US", "PR", "ES", "CO", "MX", "GLOBAL"] },
+        "skillLevel": { "type": "string", "enum": ["Principiante", "Colmadero", "Maestro", "Leyenda"] },
+        "eloRating": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "capicuas": { "type": "integer" },
+        "zapateras": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "country", "skillLevel", "eloRating", "wins", "capicuas", "zapateras", "createdAt", "updatedAt"]
+    },
+    "TournamentEntry": {
+      "title": "TournamentEntry",
+      "description": "Weekly Dominican Domino tournament player standing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "weekId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "country": { "type": "string", "enum": ["RD", "US", "PR", "ES", "CO", "MX", "GLOBAL"] },
+        "points": { "type": "integer" },
+        "matchesPlayed": { "type": "integer" },
+        "capicuaBonusCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "weekId", "displayName", "country", "points", "matchesPlayed", "capicuaBonusCount", "createdAt", "updatedAt"]
+    },
+    "MultiplayerRoom": {
+      "title": "MultiplayerRoom",
+      "description": "Real-time multiplayer domino table state.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "status": { "type": "string", "enum": ["waiting", "playing", "finished"] },
+        "maxPlayers": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "memberNames": { "type": "array" },
+        "capicuaEnabled": { "type": "boolean" },
+        "zapateraEnabled": { "type": "boolean" },
+        "mesaGrandeEnabled": { "type": "boolean" },
+        "targetScore": { "type": "integer" },
+        "boardTiles": { "type": "array" },
+        "leftEnd": { "type": "integer" },
+        "rightEnd": { "type": "integer" },
+        "currentTurnIndex": { "type": "integer" },
+        "hands": { "type": "object" },
+        "teamAScore": { "type": "integer" },
+        "teamBScore": { "type": "integer" },
+        "roundNumber": { "type": "integer" },
+        "passStreak": { "type": "integer" },
+        "lastAction": { "type": "string" },
+        "winnerTeam": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "hostId", "hostName", "status", "maxPlayers", "memberUids", "memberNames", "capicuaEnabled", "zapateraEnabled", "mesaGrandeEnabled", "targetScore", "boardTiles", "leftEnd", "rightEnd", "currentTurnIndex", "hands", "teamAScore", "teamBScore", "roundNumber", "passStreak", "lastAction", "winnerTeam", "createdAt", "updatedAt"]
+    },
+    "RoomChatMessage": {
+      "title": "RoomChatMessage",
+      "description": "Real-time chat message scoped to a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "authorId", "authorName", "text", "memberUids", "createdAt"]
+    },
+    "LobbyChatMessage": {
+      "title": "LobbyChatMessage",
+      "description": "Real-time Colmadón global lounge chat message.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "country": { "type": "string" },
+        "text": { "type": "string" },
+        "channel": { "type": "string", "enum": ["colmadon"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "country", "text", "channel", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only player profile, preferences, daily rewards, and stats."
+    },
+    "/users/{userId}/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "Owner-only match and apunte history records."
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public leaderboard entries filtered by Elo/country/skill."
+    },
+    "/tournament_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/TournamentEntry" },
+      "description": "Weekly tournament entries keyed by weekId_userId."
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/MultiplayerRoom" },
+      "description": "Real-time online multiplayer domino tables."
+    },
+    "/rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/RoomChatMessage" },
+      "description": "Real-time match table chat messages."
+    },
+    "/colmadon_chat/{messageId}": {
+      "schema": { "$ref": "#/entities/LobbyChatMessage" },
+      "description": "Real-time Colmadón community lounge chat."
+    }
+  }
+}

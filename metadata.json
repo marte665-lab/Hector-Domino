@@ -1,0 +1,6 @@
+{
+  "name": "Dominó RD",
+  "description": "Dominó Dominicano callejero y de colmadón: mesa completa, apunte, reglas capicúa y zapatera, modo historia, multijugador en línea, torneos, chat y personalización caribeña.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

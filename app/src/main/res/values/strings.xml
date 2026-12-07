@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Dominó RD</string>
+    <string name="app_subtitle">Callejero y de Colmadón</string>
+    <string name="sign_in_google">Entrar con Google</string>
+    <string name="tab_jugar">Jugar</string>
+    <string name="tab_apunte">Apunte</string>
+    <string name="tab_historia">Historia</string>
+    <string name="tab_ranking">Ranking</string>
+    <string name="tab_colmadon">Colmadón</string>
+    <string name="cd_back">Volver</string>
+    <string name="cd_settings">Personalizar</string>
+    <string name="cd_chat">Chat en tiempo real</string>
+    <string name="cd_music">Música caribeña</string>
+    <string name="cd_share">Compartir estadísticas</string>
+    <string name="cd_daily_reward">Recompensa diaria</string>
+</resources>
